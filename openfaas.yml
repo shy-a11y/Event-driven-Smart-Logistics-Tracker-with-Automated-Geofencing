@@ -1,0 +1,23 @@
+version: "3.3"
+services:
+  gateway:
+    image: openfaas/gateway:0.18.18
+    ports:
+      - "8080:8080"
+    environment:
+      functions_provider_url: "http://faas-swarm:8080/"
+      basic_auth: "false"
+    networks:
+      - openfaas
+      
+  faas-swarm:
+    image: openfaas/faas-swarm:0.9.0
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    networks:
+      - openfaas
+
+networks:
+  openfaas:
+    driver: overlay
+    attachable: true
